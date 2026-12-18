@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VEO · Clínica de Ojos · San Cristóbal</title>
+<meta name="description" content="Clínica de ojos VEO en San Cristóbal: consulta oftalmológica, atención a niños y Óptica Veo en el mismo edificio. Agende su cita por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#2148C9;       /* la V del logo */
+    --azul-hondo:#14286E;
+    --verde:#3BB54A;      /* la O del logo */
+    --lima:#A6D93B;
+    --tinta:#0E1733;      /* los sofás de la sala */
+    --gris:#5B6478;
+    --linea:#E3E7EF;
+    --papel:#F7F8FA;
+    --madera:#C4915F;     /* listones de la recepción */
+    --radio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--tinta);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .contenedor{width:min(1160px,100% - 40px);margin-inline:auto}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azul)}
+  :focus-visible{outline:3px solid var(--lima);outline-offset:3px;border-radius:6px}
+
+  /* aviso de propuesta */
+  .aviso{background:var(--tinta);color:#C9D2E6;font-size:.8rem;text-align:center;padding:8px 16px}
+  .aviso b{color:#fff}
+
+  /* cabecera */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linea)}
+  .barra{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .marca small{display:block;font-family:"Instrument Serif",serif;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);line-height:1}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--tinta);padding:10px 2px}
+  nav a:hover{color:var(--azul)}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:var(--verde);color:#fff;box-shadow:0 8px 22px -10px rgba(59,181,74,.8)}
+  .btn-wa:hover{background:#2FA23E}
+  .btn-linea{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
+  .btn-linea:hover{background:var(--tinta);color:#fff}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn{white-space:nowrap}
+  @media (max-width:880px){nav{display:none}}
+  @media (max-width:420px){.barra .btn{padding:0 16px;font-size:.9rem}.marca svg{width:64px}}
+
+  /* hero */
+  .hero{padding:56px 0 40px;background:linear-gradient(180deg,#fff 0%,var(--papel) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:14px 0 22px}
+  .hero h1 em{color:var(--azul);font-style:italic}
+  .hero p.lead{font-size:1.12rem;color:var(--gris);max-width:33ch;margin-bottom:30px}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .resena-mini{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:24px;border-top:1px solid var(--linea)}
+  .estrellas{color:#F5A623;letter-spacing:2px;font-size:1.05rem}
+  .resena-mini strong{font-size:1.6rem;font-weight:800}
+  .resena-mini span{color:var(--gris);font-size:.9rem;line-height:1.3}
+  .foto-hero{position:relative}
+  .foto-hero img{border-radius:28px;aspect-ratio:4/3.1;object-fit:cover;object-position:18% 50%;width:100%;box-shadow:0 40px 80px -40px rgba(14,23,51,.45)}
+  .sello{position:absolute;left:-26px;bottom:28px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px -18px rgba(14,23,51,.35);display:flex;gap:12px;align-items:center;max-width:250px}
+  .sello .punto{width:42px;height:42px;border-radius:12px;background:#EAF7EC;display:grid;place-items:center;color:var(--verde);flex:none}
+  .sello b{display:block;font-size:.95rem}
+  .sello small{color:var(--gris);font-size:.82rem}
+  @media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px}.sello{left:12px;bottom:-22px}}
+
+  /* datos rápidos */
+  .datos{background:var(--tinta);color:#fff}
+  .datos-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .dato{padding:26px 28px;display:flex;gap:16px;align-items:flex-start;border-right:1px solid rgba(255,255,255,.1)}
+  .dato:last-child{border-right:0}
+  .dato svg{width:24px;height:24px;color:var(--lima);flex:none;margin-top:3px}
+  .dato b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9FB0D6;margin-bottom:4px}
+  @media (max-width:880px){.datos-grid{grid-template-columns:1fr}.dato{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
+
+  section{padding:96px 0}
+  .titulo{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.015em;margin:10px 0 16px}
+  .sub{color:var(--gris);max-width:58ch}
+
+  /* servicios */
+  .servicios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+  .servicio{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:28px 24px;transition:border-color .2s ease,transform .2s ease}
+  .servicio:hover{border-color:var(--azul);transform:translateY(-3px)}
+  .servicio .ico{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--linea);display:grid;place-items:center;color:var(--azul);margin-bottom:22px}
+  .servicio h3{font-size:1.08rem;margin-bottom:8px}
+  .servicio p{color:var(--gris);font-size:.95rem}
+  @media (max-width:1000px){.servicios-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.servicios-grid{grid-template-columns:1fr}}
+
+  /* niños / sala */
+  .sala{background:var(--papel)}
+  .sala-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .sala img{border-radius:24px;aspect-ratio:1/1.05;object-fit:cover;object-position:68% 50%}
+  .cita{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.6rem;line-height:1.3;border-left:3px solid var(--verde);padding-left:22px;margin:28px 0 10px}
+  .cita-autor{color:var(--gris);font-size:.9rem;padding-left:25px}
+  .lista{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .lista li{display:flex;gap:12px;align-items:flex-start}
+  .lista svg{width:22px;height:22px;color:var(--verde);flex:none;margin-top:3px}
+  @media (max-width:880px){.sala-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* óptica */
+  .optica-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:var(--azul-hondo);color:#fff}
+  .optica-grid img{height:100%!important;width:100%;object-fit:cover;min-height:380px}
+  .optica-txt{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
+  .optica-txt .eyebrow{color:var(--lima)}
+  .optica-txt p{color:#C5D0EC}
+  .pasos{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .paso{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:600}
+  @media (max-width:880px){.optica-grid{grid-template-columns:1fr}.optica-txt{padding:40px 28px}}
+
+  /* opiniones */
+  .opiniones-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:44px}
+  .opinion{border:1px solid var(--linea);border-radius:var(--radio);padding:28px}
+  .opinion p{font-size:1.02rem;margin:12px 0 18px}
+  .opinion footer{font-size:.88rem;color:var(--gris)}
+  .opinion.resumen{background:var(--tinta);color:#fff;border:0;display:flex;flex-direction:column;justify-content:center}
+  .opinion.resumen strong{font-family:"Instrument Serif",serif;font-size:4.2rem;line-height:1;font-weight:400}
+  .opinion.resumen p{color:#B8C3DF}
+  @media (max-width:880px){.opiniones-grid{grid-template-columns:1fr}}
+
+  /* agenda */
+  .agenda{background:linear-gradient(135deg,var(--azul) 0%,var(--azul-hondo) 100%);color:#fff}
+  .agenda-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+  .agenda .sub{color:#C9D4F2}
+  form{background:#fff;color:var(--tinta);border-radius:24px;padding:32px;display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  label{font-weight:700;font-size:.88rem;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;min-height:50px;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--tinta);background:var(--papel)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);background:#fff}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ayuda{font-size:.82rem;color:var(--gris)}
+  @media (max-width:880px){.agenda-grid{grid-template-columns:1fr}.fila{grid-template-columns:1fr}}
+
+  /* ubicación */
+  .ubicacion-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:stretch}
+  .horario{border:1px solid var(--linea);border-radius:var(--radio);padding:30px}
+  .horario table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+  .horario td{padding:11px 0;border-bottom:1px solid var(--linea)}
+  .horario td:last-child{text-align:right;font-weight:600}
+  .mapa{border-radius:var(--radio);overflow:hidden;min-height:380px;border:1px solid var(--linea)}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0}
+  @media (max-width:880px){.ubicacion-grid{grid-template-columns:1fr}}
+
+  /* pie */
+  .pie{background:var(--tinta);color:#9FB0D6;padding:48px 0 110px;font-size:.92rem}
+  .pie-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .pie a{color:#fff}
+
+  /* botón flotante móvil */
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -10px rgba(59,181,74,.9)}
+  .flotante svg{width:28px;height:28px}
+</style>
+</head>
+<body>
+
+<div class="aviso"><b>Propuesta de diseño</b> preparada por Ide Code para Clínica de Ojos VEO · Los servicios y textos son de ejemplo y se ajustan con ustedes.</div>
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio" aria-label="VEO Clínica de Ojos, inicio">
+      <!-- Recreación del logo VEO: V azul + O verde con el ojo -->
+      <svg width="78" height="44" viewBox="0 0 78 44" aria-hidden="true">
+        <path d="M2 4h11l10 26L33 4h10L28 41h-10z" fill="var(--azul)"/>
+        <path d="M2 4h5l14 37h-3z" fill="#fff" opacity=".35"/>
+        <circle cx="58" cy="23" r="15" fill="none" stroke="var(--verde)" stroke-width="7"/>
+        <circle cx="58" cy="23" r="5.2" fill="var(--tinta)"/>
+        <circle cx="56.3" cy="21.3" r="1.6" fill="#fff"/>
+        <path d="M66 7l3-4M70 9l4-3M72 13l4-1" stroke="var(--verde)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <small>Clínica<br>de ojos</small>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#ninos">Niños</a></li>
+        <li><a href="#optica">Óptica</a></li>
+        <li><a href="#ubicacion">Horario y ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-wa" href="#agenda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Agendar cita
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" style="padding-top:56px">
+    <div class="contenedor hero-grid">
+      <div>
+        <span class="eyebrow">Oftalmología · San Cristóbal</span>
+        <h1>Su vista merece <em>especialistas</em> cerca de casa.</h1>
+        <p class="lead">Consulta oftalmológica, atención a niños y su óptica en el mismo edificio. Agende en minutos, sin llamadas ni esperas.</p>
+        <div class="acciones">
+          <a class="btn btn-wa" href="#agenda">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+            Agendar por WhatsApp
+          </a>
+          <a class="btn btn-linea" href="tel:+18093842776">Llamar (809) 384-2776</a>
+        </div>
+        <div class="resena-mini">
+          <strong>4.3</strong>
+          <div><div class="estrellas" aria-label="4.3 de 5 estrellas">★★★★☆</div><span>43 opiniones de pacientes en Google</span></div>
+        </div>
+      </div>
+      <div class="foto-hero">
+        <img src="img/sala.jpg" width="1599" height="1066" alt="Sala de espera de la Clínica de Ojos VEO, con sofás azules y cuadros de ojos">
+        <div class="sello">
+          <div class="punto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Óptica Veo en el mismo lugar</b><small>De la consulta a sus lentes, sin salir del edificio</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="datos">
+    <div class="contenedor datos-grid">
+      <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horario</b>Lun a vie 8:00 a. m. – 5:00 p. m.<br>Sábados 8:00 a. m. – 12:00 m.</div></div>
+      <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Dirección</b>C. Juan Tomás Díaz 5, casi esquina<br>San Cristóbal</div></div>
+      <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><div><b>Teléfono</b><a href="tel:+18093842776">(809) 384-2776</a><br>Acceso para silla de ruedas</div></div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="contenedor">
+      <span class="eyebrow">Servicios</span>
+      <h2 class="titulo">Todo lo que sus ojos necesitan,<br>en una sola visita.</h2>
+      <p class="sub">Diagnóstico con tecnología actual y un equipo que explica cada paso. Así lo describen nuestros pacientes en Google: atención, tecnología y diagnóstico.</p>
+      <div class="servicios-grid">
+        <article class="servicio">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Consulta oftalmológica</h3><p>Evaluación completa de la salud visual para adultos y adultos mayores.</p>
+        </article>
+        <article class="servicio">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15h4M2 15V9l2-3M22 15V9l-2-3"/></svg></div>
+          <h3>Examen de la vista</h3><p>Medición de la graduación y receta para lentes o contactos.</p>
+        </article>
+        <article class="servicio">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div>
+          <h3>Oftalmología infantil</h3><p>Revisiones pensadas para niños, en una sala que los hace sentir cómodos.</p>
+        </article>
+        <article class="servicio">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg></div>
+          <h3>Diagnóstico y seguimiento</h3><p>Control de condiciones como glaucoma, cataratas y vista cansada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sala" id="ninos">
+    <div class="contenedor sala-grid">
+      <img src="img/sala.jpg" width="1599" height="1066" loading="lazy" alt="Recepción de VEO con el logo iluminado y cuadros coloridos">
+      <div>
+        <span class="eyebrow">Una clínica distinta</span>
+        <h2 class="titulo">Una sala que no se siente como hospital.</h2>
+        <p class="sub">Arte, color y espacio para esperar tranquilo. Los niños llegan con curiosidad, no con miedo.</p>
+        <p class="cita">“Excelente experiencia, muy divertido y adecuado para los niños.”</p>
+        <p class="cita-autor">Juanamaría P. · opinión en Google</p>
+        <ul class="lista">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Climatizada y con acceso para silla de ruedas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parqueo en el mismo edificio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cita con hora asignada para reducir la espera</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="optica">
+    <div class="contenedor">
+      <div class="optica-grid">
+        <img src="img/foto2.jpg" width="1599" height="1138" loading="lazy" alt="Fachada del edificio con los letreros de Clínica de Ojos VEO y Óptica Veo">
+        <div class="optica-txt">
+          <span class="eyebrow">Óptica Veo</span>
+          <h2 class="titulo">Sale de la consulta y elige sus lentes abajo.</h2>
+          <p>Su receta pasa directo a Óptica Veo, en el mismo edificio. Monturas, lentes y ajustes sin dar vueltas por la ciudad.</p>
+          <div class="pasos"><span class="paso">1 · Consulta</span><span class="paso">2 · Receta</span><span class="paso">3 · Sus lentes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="contenedor">
+      <span class="eyebrow">Opiniones</span>
+      <h2 class="titulo">Lo que dicen nuestros pacientes.</h2>
+      <div class="opiniones-grid">
+        <div class="opinion resumen"><strong>4.3</strong><div class="estrellas" aria-hidden="true">★★★★☆</div><p>Promedio de 43 opiniones verificadas en Google Maps.</p></div>
+        <blockquote class="opinion"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><p>“Excelentes atenciones, un personal muy profesional y amable.”</p><footer>José Alfredo F. · Local Guide</footer></blockquote>
+        <blockquote class="opinion"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><p>“Excelente experiencia, muy divertido y adecuado para los niños.”</p><footer>Juanamaría P. · hace una semana</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" id="agenda">
+    <div class="contenedor agenda-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--lima)">Agenda en línea</span>
+        <h2 class="titulo">Reserve su hora y llegue a ser atendido.</h2>
+        <p class="sub">Complete el formulario y le llega a la clínica por WhatsApp con todos sus datos. Le confirmamos la hora y el especialista que le atenderá.</p>
+      </div>
+      <form id="form-cita" novalidate>
+        <div class="fila">
+          <div><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+          <div><label for="tel">Teléfono *</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="fila">
+          <div><label for="motivo">Motivo</label>
+            <select id="motivo" name="motivo">
+              <option>Consulta general</option><option>Examen de la vista</option><option>Consulta para un niño</option><option>Seguimiento / control</option>
+            </select></div>
+          <div><label for="fecha">Fecha preferida</label><input id="fecha" name="fecha" type="date"></div>
+        </div>
+        <div><label for="nota">Comentario (opcional)</label><textarea id="nota" name="nota" rows="2"></textarea></div>
+        <button class="btn btn-wa" type="submit" style="justify-content:center">Enviar solicitud por WhatsApp</button>
+        <p class="ayuda" id="ayuda" role="status" aria-live="polite">Lun a vie 8–5 · Sáb 8–12. Respondemos en horario laboral.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="contenedor ubicacion-grid">
+      <div class="horario">
+        <span class="eyebrow">Horario</span>
+        <table>
+          <tr><td>Lunes a viernes</td><td>8:00 a. m. – 5:00 p. m.</td></tr>
+          <tr><td>Sábado</td><td>8:00 a. m. – 12:00 m.</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+        <p style="margin-top:22px"><b>C. Juan Tomás Díaz 5</b>, casi esquina<br>San Cristóbal 91000</p>
+        <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&query=Clinica%20de%20ojos%20VEO%20San%20Cristobal" target="_blank" rel="noopener">Cómo llegar</a>
+        </p>
+      </div>
+      <div class="mapa"><iframe title="Mapa de la Clínica de Ojos VEO" loading="lazy" src="https://www.google.com/maps?q=18.4183619,-70.1156021&z=17&output=embed"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-grid">
+    <div><b style="color:#fff">VEO · Clínica de Ojos</b> · San Cristóbal, República Dominicana · <a href="tel:+18093842776">(809) 384-2776</a></div>
+    <div>Diseño y desarrollo: <a href="https://wa.me/18492535722">Ide Code</a></div>
+  </div>
+</footer>
+
+<a class="flotante" href="#agenda" aria-label="Agendar cita por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+</a>
+
+<script>
+  // Arma el mensaje y lo abre en WhatsApp con el número de la clínica.
+  document.getElementById('form-cita').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target, ayuda = document.getElementById('ayuda');
+    const nombre = f.nombre.value.trim(), tel = f.tel.value.trim();
+    if (!nombre || !tel) {
+      ayuda.textContent = 'Escriba su nombre y su teléfono para enviar la solicitud.';
+      (nombre ? f.tel : f.nombre).focus();
+      return;
+    }
+    const texto = `Hola, quiero agendar una cita en VEO.%0A• Nombre: ${encodeURIComponent(nombre)}%0A• Teléfono: ${encodeURIComponent(tel)}%0A• Motivo: ${encodeURIComponent(f.motivo.value)}` +
+      (f.fecha.value ? `%0A• Fecha preferida: ${f.fecha.value}` : '') +
+      (f.nota.value.trim() ? `%0A• Comentario: ${encodeURIComponent(f.nota.value.trim())}` : '');
+    window.open(`https://wa.me/18093842776?text=${texto}`, '_blank', 'noopener');
+    ayuda.textContent = 'Abrimos WhatsApp con su solicitud lista para enviar.';
+  });
+</script>
+</body>
+</html>
