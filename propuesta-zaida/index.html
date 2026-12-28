@@ -406,7 +406,7 @@ function mesInfo(C,m){
 /* ---------- Estado ---------- */
 let D, S, C, previo, reloj;
 let plat=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'and';   /* al entrar, el estilo del celular que la abre */
-const tel=()=>/iPhone|iPod|Android.*Mobile/.test(navigator.userAgent)||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600;
+const tel=()=>innerWidth<=500||/iPhone|iPod|Android.*Mobile/.test(navigator.userAgent)||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600;
 const llena=()=>tel()&&plat!=='dos';
 function reset(){D=ejemplo();S={v:'inicio',e:null,m:0,via:'Efectivo',mesas:[],cont:'',ropa:null,h:null,F:{},seg:'dia',dia:HOY,calA:false,calM:HOY.slice(0,7),mes:HOY.slice(0,7),toast:null};C=calc()}
 const pend=()=>(D.cobran[HOY]||[]).filter(e=>!C[HOY].movs.some(m=>m.t==='entrega'&&m.e===e));
@@ -595,7 +595,8 @@ function monta(){
   const ps=plat==='dos'?['and','ios']:[plat];
   $('#fones').innerHTML=ps.map(p=>`<div class="caja-f"><div class="fone ${p}" data-p="${p}"><div class="pant"><div class="est"><span>9:41</span>${senal}</div><div class="top"></div><div class="cuerpo"><div class="in"></div></div><nav class="nav" aria-label="Menú"></nav><div class="over"></div></div></div></div>`).join('');
   $$('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===plat));
-  document.body.classList.toggle('llena',llena());
+  const ll=llena(); document.body.classList.toggle('llena',ll);
+  if(ll&&!history.state?.app)marca();
   previo=null; pinta(); escala();
   $$('.cuerpo').forEach(c=>{
     c.addEventListener('scroll',()=>{if(c!==guia)return;$$('.cuerpo').forEach(o=>{if(o!==c)o.scrollTop=c.scrollTop/Math.max(1,c.scrollHeight-c.clientHeight)*(o.scrollHeight-o.clientHeight)})},{passive:true});
@@ -612,7 +613,7 @@ function escala(){
   $$('.caja-f').forEach(c=>{c.style.width=414*k+'px';c.style.height=868*k+'px';c.firstChild.style.transform=`scale(${k})`});
 }
 const marca=()=>{try{history.pushState({app:1},'')}catch{}};
-function entra(){if(tel()&&$('#esc').hidden)marca();$('#portada').hidden=true;$('#esc').hidden=false;monta()}
+function entra(){$('#portada').hidden=true;$('#esc').hidden=false;monta()}
 function sale(){document.body.classList.remove('llena');$('#esc').hidden=true;$('#portada').hidden=false;scrollTo(0,0)}
 /* Botón o gesto de volver del celular: cierra la hoja, luego va a Inicio y luego a la portada */
 addEventListener('popstate',()=>{
@@ -672,10 +673,12 @@ document.addEventListener('keydown',e=>{
 $('#plat').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;plat=p;entra()});
 $('#entrar').addEventListener('click',entra);
 $('#reini').addEventListener('click',()=>{clearTimeout(reloj);reset();sale()});
-addEventListener('resize',escala);
+/* Si cambia el tamaño con la app abierta (girar, o probar otro dispositivo), pasa de marco a pantalla completa y al revés */
+const ajusta=()=>{if(!$('#esc').hidden&&document.body.classList.contains('llena')!==llena())monta();else escala()};
+addEventListener('resize',()=>{ajusta();setTimeout(ajusta,250)});
 
 /* Si el navegador guardó una copia vieja, trae la nueva. Al cambiar la página, sube el número aquí y en version.txt */
-const VERSION='3';
+const VERSION='4';
 const alDia=async()=>{
   if(!location.hostname.endsWith('github.io')||$('#portada').hidden)return;
   try{
