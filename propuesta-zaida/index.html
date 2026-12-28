@@ -406,7 +406,7 @@ function mesInfo(C,m){
 /* ---------- Estado ---------- */
 let D, S, C, previo, reloj;
 let plat=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'and';   /* al entrar, el estilo del celular que la abre */
-const tel=()=>navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600;
+const tel=()=>/iPhone|iPod|Android.*Mobile/.test(navigator.userAgent)||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600;
 const llena=()=>tel()&&plat!=='dos';
 function reset(){D=ejemplo();S={v:'inicio',e:null,m:0,via:'Efectivo',mesas:[],cont:'',ropa:null,h:null,F:{},seg:'dia',dia:HOY,calA:false,calM:HOY.slice(0,7),mes:HOY.slice(0,7),toast:null};C=calc()}
 const pend=()=>(D.cobran[HOY]||[]).filter(e=>!C[HOY].movs.some(m=>m.t==='entrega'&&m.e===e));
@@ -673,6 +673,18 @@ $('#plat').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;
 $('#entrar').addEventListener('click',entra);
 $('#reini').addEventListener('click',()=>{clearTimeout(reloj);reset();sale()});
 addEventListener('resize',escala);
+
+/* Si el navegador guardó una copia vieja, trae la nueva. Al cambiar la página, sube el número aquí y en version.txt */
+const VERSION='3';
+const alDia=async()=>{
+  if(!location.hostname.endsWith('github.io')||$('#portada').hidden)return;
+  try{
+    const q=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}); if(!q.ok)return;
+    const v=(await q.text()).trim();
+    if(/^\d+$/.test(v)&&+v>+VERSION&&new URLSearchParams(location.search).get('v')!==v&&!$('#portada').hidden)location.replace('?v='+v);
+  }catch{}
+};
+alDia(); addEventListener('pageshow',e=>{if(e.persisted)alDia()});
 
 /* ---------- Dibujo isométrico de la portada ---------- */
 const U=34, P=(x,y,z)=>[((x-y)*.866*U).toFixed(1),((x+y)*.5*U-z*U-60).toFixed(1)].join(',');
