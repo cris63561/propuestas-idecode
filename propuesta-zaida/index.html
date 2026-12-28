@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Propuesta Zaida</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="Maqueta clicable de Cuadra, una app móvil de flujo de caja para una tienda de ropa de pacas. Se navega dentro de un teléfono Android, un iPhone o los dos a la vez: entregas de empleados, gastos, compras, cuadre de caja, cierre de mes e informes, con datos de ejemplo en RD$. Prototipo, mockup, app de control de caja.">
@@ -38,13 +38,13 @@ svg{display:block}
 h1,h2,h3,p{margin:0}
 
 /* Barra de la presentación */
-#barra{position:sticky;top:0;z-index:10;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px;background:var(--hondo)}
-#barra b{font-size:20px;font-weight:800;line-height:1.1;display:block}
+#barra{position:sticky;top:0;z-index:10;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:4px 20px;background:var(--hondo)}
+#barra b{font-size:18px;font-weight:800;margin-right:10px}
 #barra small{font-size:13px;opacity:.8}
-#plat{display:flex;background:rgb(255 255 255/.14);border-radius:14px;padding:4px}
-#plat button{min-height:44px;padding:0 24px;border-radius:10px;font-weight:700}
+#plat{display:flex;background:rgb(255 255 255/.14);border-radius:12px;padding:2px}
+#plat button{min-height:38px;padding:0 20px;border-radius:10px;font-weight:700}
 #plat button[aria-pressed=true]{background:#fff;color:var(--hondo)}
-#reini{justify-self:end;min-height:44px;padding:0 14px;border-radius:10px;font-weight:600}
+#reini{justify-self:end;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600}
 #reini:hover{background:rgb(255 255 255/.12)}
 
 /* Portada */
@@ -57,7 +57,7 @@ h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 
 /* Escenario */
-#esc{flex:1;display:flex;justify-content:center;align-items:center;gap:44px;padding:16px}
+#esc{flex:1;display:flex;justify-content:center;align-items:center;gap:44px;padding:8px 16px}
 #indice{flex:none;width:196px;display:grid;gap:2px}
 #indice button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;opacity:.8}
 #indice button:hover{opacity:1}
@@ -234,8 +234,8 @@ button.fila:active{background:var(--tenue)}
 .ios .cab button{color:var(--marca);font-size:17px}
 .and .velo{align-items:center;justify-content:center}
 .and .hoja{width:334px;max-height:740px;background:#fff;border-radius:28px;padding:22px 20px 18px}
-.and .hoja.llena{width:100%;height:100%;max-height:none;border-radius:0;padding:44px 16px 30px;align-content:start}
-.and .llena .cab{justify-content:flex-start;gap:12px}
+.and .hoja.llena-h{width:100%;height:100%;max-height:none;border-radius:0;padding:44px 16px 30px;align-content:start}
+.and .llena-h .cab{justify-content:flex-start;gap:12px}
 .and .cab svg{width:24px;height:24px}.and .cab button{display:grid;place-items:center;margin-left:-10px}
 .alerta{text-align:center}
 .ios .velo.c{align-items:center;justify-content:center}
@@ -261,10 +261,35 @@ button.fila:active{background:var(--tenue)}
 }
 @media(max-width:1179px){#indice{display:none}}
 @media(max-width:760px){
-  #barra{grid-template-columns:1fr auto;padding:8px 12px}#barra small{display:none}#plat{order:3;grid-column:1/-1}#plat button{flex:1;text-align:center;padding:0}
+  #barra{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px 8px}#barra>div:first-child{display:none}#plat button{flex:1;min-height:40px;text-align:center;padding:0}#reini{padding:0 8px;font-size:15px}
   #portada{grid-template-columns:minmax(0,1fr);padding:16px 20px 28px;gap:8px}#dibujo{order:-1;max-height:44vh}
-  #esc{padding:12px 8px}#fones{gap:10px}
+  #esc{padding:8px}#fones{gap:10px}
 }
+#barra{padding-top:max(4px,env(safe-area-inset-top))}
+
+/* Inicio más compacto, para verlo completo sin deslizar */
+.apretada{gap:11px;padding-bottom:10px}
+.apretada .heroe{padding:14px 18px}.apretada .heroe .dos{margin-top:10px;padding-top:9px}
+.apretada .rapidos i{height:50px}.apretada .fila{min-height:54px;padding-block:6px}
+.apretada .est-c{padding:1px 9px}
+
+/* Modo teléfono: en un celular real la app llena la pantalla, sin marco */
+.llena{background:#fff;overflow:hidden;overscroll-behavior:none}
+.llena #barra{display:none}
+.llena #esc{position:fixed;inset:0;padding:0;display:block}
+.llena #fones,.llena .caja-f{display:block;width:100%;height:100%}
+.llena .fone{position:static;width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:none}
+.llena .pant{width:100%;height:100%;border-radius:0}
+.llena .est,.llena .nav::after{display:none}
+.llena .top{padding-top:calc(env(safe-area-inset-top) + 4px)}
+.llena .ios .nav{height:calc(60px + env(safe-area-inset-bottom))}
+.llena .and .nav{height:calc(78px + env(safe-area-inset-bottom))}
+.llena .ios .hoja{max-height:94%;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.llena .and .hoja{width:min(400px,100% - 32px);max-height:94%}
+.llena .and .hoja.llena-h{width:100%;max-height:none;padding-top:calc(8px + env(safe-area-inset-top))}
+.llena .ios .toast{top:calc(8px + env(safe-area-inset-top))}
+@media(max-width:350px){.llena .emps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.llena .and .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -379,7 +404,10 @@ function mesInfo(C,m){
 }
 
 /* ---------- Estado ---------- */
-let D, S, C, plat='and', previo, reloj;
+let D, S, C, previo, reloj;
+let plat=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'and';   /* al entrar, el estilo del celular que la abre */
+const tel=()=>navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600;
+const llena=()=>tel()&&plat!=='dos';
 function reset(){D=ejemplo();S={v:'inicio',e:null,m:0,via:'Efectivo',mesas:[],cont:'',ropa:null,h:null,F:{},seg:'dia',dia:HOY,calA:false,calM:HOY.slice(0,7),mes:HOY.slice(0,7),toast:null};C=calc()}
 const pend=()=>(D.cobran[HOY]||[]).filter(e=>!C[HOY].movs.some(m=>m.t==='entrega'&&m.e===e));
 const emp=()=>{const q=D.cobran[HOY]||[];return q.includes(S.e)?S.e:pend()[0]??q[0]};
@@ -415,20 +443,20 @@ function cuadre(n,debe){
 
 /* ---------- Pantallas ---------- */
 const V={
-inicio:{n:'Inicio',tab:'inicio',h(){
+inicio:{n:'Inicio',tab:'inicio',ap:1,h(){
   const h=C[HOY], p=pend(), aj=h.aj;
   const e=aj==null?['','Sin contar']:aj===0?['ok','Cuadra']:aj>0?['','Sobran '+rd(aj)]:['no','Faltan '+rd(-aj)];
   return`<p class="nota" style="font-size:16px">${cap(largo(HOY))}</p>
   <section class="heroe">Vendido hoy<span class="num">${rd(h.efe+h.tra)}</span>
    <div class="dos"><div><span>Efectivo</span><b class="num">${rd(h.efe)}</b></div><div><span>Transferencia</span><b class="num">${rd(h.tra)}</b></div></div></section>
   ${btn('ir:entrega','Anotar entrega','','entrega')}
-  <div class="rapidos">${[['ir:quien','gente','Quién cobra'],['nuevo:gasto','salida','Gasto'],['nuevo:compra','paca','Compra'],['dep','banco','Pasar al banco']].map(([a,i,t])=>`<button data-a="${a}"><i>${ic(i)}</i>${t}</button>`).join('')}</div>
+  <div class="rapidos">${[['ir:quien','gente','Quién cobra'],['nuevo:gasto','salida','Gasto'],['nuevo:compra','paca','Compra'],['dep','banco','Al banco']].map(([a,i,t])=>`<button data-a="${a}"><i>${ic(i)}</i>${t}</button>`).join('')}</div>
   <div class="lista">
    ${p.length?filaB('ir:entrega','Falta por entregar',p.length,lista(p.map(x=>'Empleado '+x))):''}
    ${filaB('ir:caja','Debe haber en caja',rd(h.debe),`<span class="est-c ${e[0]}">${e[1]}</span>`)}
-   ${filaB('ir:gastos','Gastado hoy',rd(h.gas+h.com),`Gastos ${rd(h.gas)}<br>Compras ${rd(h.com)}`)}
+   ${filaB('ir:gastos','Gastado hoy',rd(h.gas+h.com),'Gastos y compras')}
    ${filaB('ir:cierre','Capital',rd(h.caja+h.banco),'Caja + banco')}
-  </div>`}},
+  </div>${llena()?btn('portada','Volver a la portada','s'):''}`}},
 quien:{n:'Quién cobra hoy',tab:'entrega',de:'entrega',h(){
   const q=D.cobran[HOY]||[];
   return`<p class="nota" style="font-size:16px">${cap(largo(HOY))}. Marca los que van a cobrar.</p>
@@ -501,7 +529,7 @@ function encima(p){
   const er=F.er?`<p class="error" role="alert">${F.er}</p>`:'';
   if(h==='gasto'||h==='compra'){
     const t=h==='gasto'?'Nuevo gasto':'Nueva compra';
-    o=`<div class="velo"><div class="hoja llena" role="dialog" aria-label="${t}">${cab(t)||`<div class="cab"><button data-a="cierra" aria-label="Cerrar">${ic('x')}</button><h3>${t}</h3></div>`}
+    o=`<div class="velo"><div class="hoja llena-h" role="dialog" aria-label="${t}">${cab(t)||`<div class="cab"><button data-a="cierra" aria-label="Cerrar">${ic('x')}</button><h3>${t}</h3></div>`}
     <div class="campo"><em>Fecha</em><button class="falso" data-a="calF">${corto(F.d)}${ic('fecha')}</button></div>${F.cal?cal('fd',F.d):''}
     ${din('m',F.m,'Monto')}
     <div><p class="sub" style="margin:0 0 8px">¿De dónde salió el dinero?</p>${seg('de',[['Caja','Caja'],['Banco','Banco'],['Aporte mío','Aporte mío']],F.de)}</div>
@@ -545,6 +573,7 @@ function pinta(){
     for(const k of['top','in','nav','over'])$('.'+k,n).innerHTML=r[k];
     $('.over',n).classList.toggle('nuevo',!!ov&&previo?.ov!==ov);
     $$('.cuerpo,.top,.nav',n).forEach(e=>e.inert=!!ov);
+    $('.in',n).classList.toggle('apretada',!!V[S.v].ap);
     cu.scrollTop=previo?.v===clave?y:0;
   });
   if(ov&&previo?.ov!==ov&&fp)$('.over button',fp)?.focus({preventScroll:true});
@@ -566,6 +595,7 @@ function monta(){
   const ps=plat==='dos'?['and','ios']:[plat];
   $('#fones').innerHTML=ps.map(p=>`<div class="caja-f"><div class="fone ${p}" data-p="${p}"><div class="pant"><div class="est"><span>9:41</span>${senal}</div><div class="top"></div><div class="cuerpo"><div class="in"></div></div><nav class="nav" aria-label="Menú"></nav><div class="over"></div></div></div></div>`).join('');
   $$('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===plat));
+  document.body.classList.toggle('llena',llena());
   previo=null; pinta(); escala();
   $$('.cuerpo').forEach(c=>{
     c.addEventListener('scroll',()=>{if(c!==guia)return;$$('.cuerpo').forEach(o=>{if(o!==c)o.scrollTop=c.scrollTop/Math.max(1,c.scrollHeight-c.clientHeight)*(o.scrollHeight-o.clientHeight)})},{passive:true});
@@ -575,12 +605,20 @@ function monta(){
 let guia;
 function escala(){
   const n=$$('.caja-f').length; if(!n||$('#esc').hidden)return;
+  if(llena()){$$('.caja-f,.fone').forEach(c=>c.removeAttribute('style'));return}
   const W=innerWidth, ch=W<=760, hueco=(n-1)*(ch?10:36), lado=W>=1180?240:0;
-  const w=(document.documentElement.clientWidth-(ch?16:32)-lado-hueco)/n, h=innerHeight-$('#barra').offsetHeight-32;
-  const k=Math.min(1,w/414,Math.max(.6,h/868));
+  const w=(document.documentElement.clientWidth-(ch?16:32)-lado-hueco)/n, h=innerHeight-$('#barra').offsetHeight-18;
+  const k=Math.min(1,w/414,Math.max(.35,h/868));   /* el teléfono siempre cabe entero en la ventana */
   $$('.caja-f').forEach(c=>{c.style.width=414*k+'px';c.style.height=868*k+'px';c.firstChild.style.transform=`scale(${k})`});
 }
-function entra(){$('#portada').hidden=true;$('#esc').hidden=false;monta()}
+const marca=()=>{try{history.pushState({app:1},'')}catch{}};
+function entra(){if(tel()&&$('#esc').hidden)marca();$('#portada').hidden=true;$('#esc').hidden=false;monta()}
+function sale(){document.body.classList.remove('llena');$('#esc').hidden=true;$('#portada').hidden=false;scrollTo(0,0)}
+/* Botón o gesto de volver del celular: cierra la hoja, luego va a Inicio y luego a la portada */
+addEventListener('popstate',()=>{
+  if($('#esc').hidden)return;
+  if(S.h){limpia();pinta();marca()}else if(S.v!=='inicio'){A.ir('inicio');pinta();marca()}else sale();
+});
 
 /* ---------- Acciones ---------- */
 function aviso(t,u){clearTimeout(reloj);S.toast={t,u};reloj=setTimeout(()=>{S.toast=null;$$('.toast').forEach(e=>e.remove())},5000)}
@@ -589,6 +627,7 @@ const tocaCaja=m=>{if(m.d===HOY&&(m.t==='dep'||m.de==='Caja'||m.via==='Efectivo'
 const mete=o=>{const u=foto(),m={id:++D.n,...o};D.movs.push(m);tocaCaja(m);return u};
 const limpia=()=>{S.h=null;S.F={}};
 const A={
+  portada(){sale()},
   ir(v){S.v=v;S.toast=null;limpia();S.cont='';if(v==='informes'){S.calA=false}},
   cobra(e){e=+e;const q=D.cobran[HOY]??=[];if(q.includes(e)){if(C[HOY].movs.some(m=>m.t==='entrega'&&m.e===e))return aviso(`Empleado ${e} ya entregó hoy`);q.splice(q.indexOf(e),1)}else{q.push(e);q.sort()}},
   emp(e){S.e=+e},via(v){S.via=v},
@@ -632,7 +671,7 @@ document.addEventListener('keydown',e=>{
 });
 $('#plat').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;plat=p;entra()});
 $('#entrar').addEventListener('click',entra);
-$('#reini').addEventListener('click',()=>{clearTimeout(reloj);reset();$('#esc').hidden=true;$('#portada').hidden=false;scrollTo(0,0)});
+$('#reini').addEventListener('click',()=>{clearTimeout(reloj);reset();sale()});
 addEventListener('resize',escala);
 
 /* ---------- Dibujo isométrico de la portada ---------- */
