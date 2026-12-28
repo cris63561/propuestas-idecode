@@ -273,6 +273,9 @@ button.fila:active{background:var(--tenue)}
 .apretada .rapidos i{height:50px}.apretada .fila{min-height:54px;padding-block:6px}
 .apretada .est-c{padding:1px 9px}
 
+.dia{display:flex;align-items:center;justify-content:space-between}.dia .nota{font-size:16px}
+.dia button{min-height:44px;margin:-11px 0;padding:0 6px;color:var(--marca);font-size:16px;font-weight:600}
+
 /* Modo teléfono: en un celular real la app llena la pantalla, sin marco */
 .llena{background:#fff;overflow:hidden;overscroll-behavior:none}
 .llena #barra{display:none}
@@ -288,6 +291,18 @@ button.fila:active{background:var(--tenue)}
 .llena .and .hoja{width:min(400px,100% - 32px);max-height:94%}
 .llena .and .hoja.llena-h{width:100%;max-height:none;padding-top:calc(8px + env(safe-area-inset-top))}
 .llena .ios .toast{top:calc(8px + env(safe-area-inset-top))}
+/* Celulares con poca altura útil (barras del navegador): Inicio cabe entero */
+@media(max-height:740px){
+  .llena .and .tit{height:52px}.llena .and .nav{height:calc(66px + env(safe-area-inset-bottom));padding-top:5px}.llena .and .nav button{height:56px;gap:2px}
+  .llena .ios h2.gran{font-size:28px}
+  .llena .apretada{gap:9px;padding-bottom:6px}
+  .llena .apretada .heroe{padding:10px 16px}.llena .apretada .heroe>.num{font-size:33px}
+  .llena .apretada .heroe .dos{margin-top:6px;padding-top:6px}
+  .llena .apretada .btn{min-height:48px}
+  .llena .apretada .rapidos i{height:44px}.llena .apretada .rapidos button{gap:4px}
+  .llena .apretada .fila{min-height:46px;padding-block:3px}.llena .apretada .fila>span{line-height:1.25}
+}
+@media(max-height:625px){.llena .apretada{gap:7px}.llena .apretada .rapidos button{font-size:13px;white-space:nowrap}.llena .apretada .fila{min-height:44px;padding-block:0}.llena .apretada .btn{min-height:44px}.llena .apretada .heroe>.num{font-size:29px}.llena .and .tit{height:44px}.llena .apretada .fila small{display:none}.llena .apretada .fila .est-c{display:inline-block}.llena .apretada .fila:has(.est-c) small{display:block}}
 @media(max-width:350px){.llena .emps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .llena .and .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 </style>
@@ -446,7 +461,7 @@ const V={
 inicio:{n:'Inicio',tab:'inicio',ap:1,h(){
   const h=C[HOY], p=pend(), aj=h.aj;
   const e=aj==null?['','Sin contar']:aj===0?['ok','Cuadra']:aj>0?['','Sobran '+rd(aj)]:['no','Faltan '+rd(-aj)];
-  return`<p class="nota" style="font-size:16px">${cap(largo(HOY))}</p>
+  return`<div class="dia"><p class="nota">${cap(largo(HOY))}</p>${llena()?'<button data-a="portada">Portada</button>':''}</div>
   <section class="heroe">Vendido hoy<span class="num">${rd(h.efe+h.tra)}</span>
    <div class="dos"><div><span>Efectivo</span><b class="num">${rd(h.efe)}</b></div><div><span>Transferencia</span><b class="num">${rd(h.tra)}</b></div></div></section>
   ${btn('ir:entrega','Anotar entrega','','entrega')}
@@ -456,7 +471,7 @@ inicio:{n:'Inicio',tab:'inicio',ap:1,h(){
    ${filaB('ir:caja','Debe haber en caja',rd(h.debe),`<span class="est-c ${e[0]}">${e[1]}</span>`)}
    ${filaB('ir:gastos','Gastado hoy',rd(h.gas+h.com),'Gastos y compras')}
    ${filaB('ir:cierre','Capital',rd(h.caja+h.banco),'Caja + banco')}
-  </div>${llena()?btn('portada','Volver a la portada','s'):''}`}},
+  </div>`}},
 quien:{n:'Quién cobra hoy',tab:'entrega',de:'entrega',h(){
   const q=D.cobran[HOY]||[];
   return`<p class="nota" style="font-size:16px">${cap(largo(HOY))}. Marca los que van a cobrar.</p>
@@ -678,7 +693,7 @@ const ajusta=()=>{if(!$('#esc').hidden&&document.body.classList.contains('llena'
 addEventListener('resize',()=>{ajusta();setTimeout(ajusta,250)});
 
 /* Si el navegador guardó una copia vieja, trae la nueva. Al cambiar la página, sube el número aquí y en version.txt */
-const VERSION='4';
+const VERSION='5';
 const alDia=async()=>{
   if(!location.hostname.endsWith('github.io')||$('#portada').hidden)return;
   try{
